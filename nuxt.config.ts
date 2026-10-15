@@ -75,6 +75,7 @@ export default defineNuxtConfig({
       },
       "/cv/en",
       "/cv/pt",
+      "/photos",
     ],
   },
 })
