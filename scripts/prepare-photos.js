@@ -153,7 +153,6 @@ async function syncNames() {
     return
   }
   const source = await readFile(PHOTOS_FILE, "utf8")
-  const existing = [...source.matchAll(/\{ id: \d+, type: "(?:image|video)", url: `\$\{R2_BASE_URL\}\/[^`]+`, width: (\d+), height: (\d+) \}/g)]
   const marker = "export const PHOTOS: Photo[] = ["
   const start = source.indexOf(marker)
   const end = source.indexOf("\n]", start)
@@ -164,7 +163,7 @@ async function syncNames() {
   for (let i = 0; i < files.length; i++) {
     const file = files[i]
     const type = extname(file).toLowerCase() === ".mp4" ? "video" : "image"
-    const size = existing[i] ? { width: existing[i][1], height: existing[i][2] } : await readSize(file)
+    const size = await readSize(file)
     if (!size.width || !size.height) {
       throw new Error(`Could not read dimensions for ${file}`)
     }
