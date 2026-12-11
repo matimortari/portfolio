@@ -21,7 +21,7 @@
               v-for="(resume, index) in HERO_RESUME_LINKS" :key="index"
               v-motion="MOTION_FADE_UP" :delay="280 + index * 70"
               :to="resume.url" target="_blank"
-              class="group btn w-full md:w-auto"
+              class="btn group w-full md:w-auto"
             >
               <span>{{ $t(resume.label) }}</span>
               <icon name="material-symbols:arrow-outward" size="25" class="shrink-0 duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -33,7 +33,7 @@
               v-for="(link, index) in HERO_CONTACT_LINKS" :key="index"
               v-motion="MOTION_FADE_UP" :delay="420 + index * 50"
               :to="link.url" target="_blank"
-              class="group btn w-full justify-start md:w-auto"
+              class="btn group w-full justify-start md:w-auto"
             >
               <icon :name="link.icon ?? ''" size="25" class="shrink-0 duration-300 group-hover:scale-110" />
               <span class="hidden md:inline">{{ link.label }}</span>
