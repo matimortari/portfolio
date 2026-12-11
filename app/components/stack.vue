@@ -9,7 +9,7 @@
         v-for="(item, index) in STACK_ITEMS" :key="index"
         v-motion="MOTION_FADE_SCALE" :delay="index * 50"
         :to="item.url" target="_blank"
-        class="group card flex flex-col items-center gap-2 p-4! text-center"
+        class="card group flex flex-col items-center gap-2 p-4! text-center"
       >
         <icon :name="item.icon" size="35" class="shrink-0 text-primary duration-300 group-hover:scale-110" />
         <span class="font-semibold">{{ item.name }}</span>
