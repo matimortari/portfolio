@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 const { public: { baseURL } } = useRuntimeConfig()
+const localeHead = useLocaleHead({ seo: false })
 const { locale } = useI18n()
 const isLoading = ref(true)
 
@@ -20,17 +21,16 @@ onMounted(() => {
   }
 })
 
-useLocaleHead({ dir: true, seo: true })
 useHead({
-  htmlAttrs: { lang: computed(() => locale.value) },
+  htmlAttrs: { lang: computed(() => localeHead.value.htmlAttrs?.lang), dir: computed(() => localeHead.value.htmlAttrs?.dir) },
   link: [{ rel: "icon", href: "/favicon.svg" }],
-  meta: [
-    { name: "description", content: computed(() => $t("index.meta.description")) },
+  meta: computed(() => [
+    { name: "description", content: $t("index.meta.description") },
     { name: "viewport", content: "width=device-width, initial-scale=1" },
     { property: "og:type", content: "website" },
-    { property: "og:image", content: computed(() => `${baseURL}/og-image-${locale.value === "pt-BR" ? "pt" : "en"}.png`) },
+    { property: "og:image", content: `${baseURL}/og-image-${locale.value === "pt-BR" ? "pt" : "en"}.png` },
     { name: "google-site-verification", content: "LCOdFEOFVCM7MI46pZbQPMk1qndhd1gXesZE5JDBvcQ" },
-  ],
+  ]),
 })
 </script>
 

@@ -8,6 +8,9 @@ export default defineNuxtConfig({
     },
   },
   devServer: { host: "0.0.0.0" },
+  nitro: {
+    devStorage: { data: { driver: "memory" } },
+  },
   vite: {
     server: {
       allowedHosts: [new URL(process.env.NUXT_PUBLIC_BASE_URL!).hostname],
@@ -32,20 +35,46 @@ export default defineNuxtConfig({
     restructureDir: "app/utils",
     baseUrl: process.env.NUXT_PUBLIC_BASE_URL,
     locales: [
-      { code: "en-US", iso: "en-US", file: "en-US.json" },
-      { code: "pt-BR", iso: "pt-BR", file: "pt-BR.json" },
+      { code: "en-US", language: "en-US", file: "en-US.json" },
+      { code: "pt-BR", language: "pt-BR", file: "pt-BR.json" },
     ],
     defaultLocale: "en-US",
-    strategy: "no_prefix",
+    strategy: "prefix_except_default",
+    customRoutes: "config",
+    pages: { "cv/[lang]": false },
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: "nuxt-lang",
-      alwaysRedirect: true,
+      alwaysRedirect: false,
+      redirectOn: "root",
       fallbackLocale: "en-US",
     },
   },
   icon: { mode: "svg", clientBundle: { scan: true } },
   ogImage: { enabled: false },
   site: { url: process.env.NUXT_PUBLIC_BASE_URL, name: "Matheus Mortari" },
-  sitemap: { urls: ["/cv/en", "/cv/pt"] },
+  sitemap: {
+    sitemaps: false,
+    autoI18n: false,
+    urls: [
+      {
+        loc: "/",
+        alternatives: [
+          { hreflang: "x-default", href: "/" },
+          { hreflang: "en-US", href: "/" },
+          { hreflang: "pt-BR", href: "/pt-BR" },
+        ],
+      },
+      {
+        loc: "/pt-BR",
+        alternatives: [
+          { hreflang: "x-default", href: "/" },
+          { hreflang: "en-US", href: "/" },
+          { hreflang: "pt-BR", href: "/pt-BR" },
+        ],
+      },
+      "/cv/en",
+      "/cv/pt",
+    ],
+  },
 })

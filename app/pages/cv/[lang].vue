@@ -87,6 +87,7 @@ watchEffect(() => {
 })
 
 useHead({
+  htmlAttrs: { lang: computed(() => lang.value === "pt" ? "pt-BR" : "en-US"), tagPriority: "low" },
   title: computed(() => $t("cv.meta.title")),
   link: [{ rel: "canonical", href: computed(() => `${baseURL}/cv/${lang.value}`) }],
   meta: [{ name: "description", content: computed(() => $t("cv.meta.description")) }],

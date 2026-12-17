@@ -18,11 +18,23 @@
 
 <script setup lang="ts">
 const { public: { baseURL } } = useRuntimeConfig()
+const localeHead = useLocaleHead({ seo: true })
+
+useSchemaOrg([
+  definePerson({
+    name: "Matheus Mortari",
+    url: baseURL,
+    jobTitle: computed(() => $t("index.hero.subtitle")),
+    description: computed(() => $t("index.meta.description")),
+    affiliation: { "@type": "CollegeOrUniversity", "name": "Universidade de Passo Fundo (UPF)" },
+    sameAs: HERO_CONTACT_LINKS.filter(l => l.label !== "Email").map(l => l.url),
+  }),
+])
 
 useHead({
   title: computed(() => $t("index.meta.title")),
-  link: [{ rel: "canonical", href: `${baseURL}` }],
-  meta: [{ name: "description", content: computed(() => $t("index.meta.description")) }],
+  link: computed(() => localeHead.value.link ?? []),
+  meta: computed(() => [{ name: "description", content: $t("index.meta.description") }, ...(localeHead.value.meta ?? [])]),
 })
 </script>
 

@@ -13,12 +13,10 @@
 </template>
 
 <script setup lang="ts">
-const { locale, availableLocales } = useI18n()
+const { locale, availableLocales, setLocale } = useI18n()
 
 async function setLanguage(language: string) {
-  locale.value = language as "en-US" | "pt-BR"
-  localStorage.setItem("nuxt-lang", language)
-  await nextTick()
+  await setLocale(language as "en-US" | "pt-BR")
 }
 </script>
 

@@ -7,8 +7,8 @@ export default defineI18nConfig(() => {
     langDir: "./locales",
     messages: { "en-US": en, "pt-BR": br },
     locales: [
-      { code: "en-US", iso: "en-US" },
-      { code: "pt-BR", iso: "pt-BR" },
+      { code: "en-US", language: "en-US" },
+      { code: "pt-BR", language: "pt-BR" },
     ],
   }
 })
